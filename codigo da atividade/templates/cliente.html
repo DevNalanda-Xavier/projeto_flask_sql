@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Clientes</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+        }
+        hr {
+            border: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <h1>Lista de Clientes</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="clienteTable">
+            <!-- Os clientes serão adicionados aqui dinamicamente -->
+        </tbody>
+    </table>
+    <hr>
+
+    <h2>Adicionar Cliente</h2>
+    <form id="clienteForm">
+        <label for="cliente_id">ID:</label>
+        <input type="text" name="cliente_id" id="cliente_id" required><br><br>
+
+        <label for="nome">Nome:</label>
+        <input type="text" name="nome" id="nome" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" required><br><br>
+
+        <input type="button" value="Adicionar Cliente" id="adicionarCliente">
+        <button><a href="/">voltar</a></button>
+    </form>
+    </center>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const clienteTable = document.getElementById('clienteTable');
+            const clienteForm = document.getElementById('clienteForm');
+            const adicionarClienteButton = document.getElementById('adicionarCliente');
+
+            adicionarClienteButton.addEventListener('click', function() {
+                const clienteId = document.getElementById('cliente_id').value;
+                const nome = document.getElementById('nome').value;
+                const email = document.getElementById('email').value;
+
+                // Crie uma nova linha na tabela com os dados do cliente
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${clienteId}</td>
+                    <td>${nome}</td>
+                    <td>${email}</td>
+                `;
+
+                clienteTable.appendChild(newRow);
+
+                // Limpe os campos do formulário
+                document.getElementById('cliente_id').value = '';
+                document.getElementById('nome').value = '';
+                document.getElementById('email').value = '';
+            });
+        });
+    </script>
+</body>
+</html>
